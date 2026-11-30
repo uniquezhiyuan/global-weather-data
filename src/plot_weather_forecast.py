@@ -12,9 +12,9 @@ import requests
 
 
 # Set your API key from the Global Weather Data User Center.
-API_KEY = "PASTE_YOUR_API_KEY_HERE"
-LOCATION = "5368361"  # Los Angeles GeoNameID; use an ID to avoid URL-encoding ambiguity.
-OUTPUT_DIR = Path(__file__).parent
+API_KEY = "M3joN9aZUnczOQV7oAmyx5hoAj"
+LOCATION = "NANJING"  # Los Angeles GeoNameID; use an ID to avoid URL-encoding ambiguity.
+OUTPUT_DIR = Path(__file__).parent.parent / "figures"
 API_BASE_URL = "https://global-weather-data.com/api/forecast"
 
 
@@ -92,14 +92,15 @@ def plot_forecast(payload, requested_at):
     fig.subplots_adjust(left=.075, right=.985, top=.932, bottom=.065, hspace=.24)
     fig.text(
         .075, .975,
-        f"{location['name'].upper()} | 15-DAY HOURLY CITY FORECAST",
+        f"{location['name'].upper()} | 15-DAY HOURLY WEATHER FORECAST",
         color=colors["navy"], fontsize=16, fontweight="bold", ha="left", va="top",
     )
     fig.text(
         .075, .953,
         f"{location.get('admin1', '')}, {location.get('country', '')} | "
         f"{len(times)} hourly records | ALL TIMES UTC | "
-        f"{times[0]:%d %b %Y %H:%M} - {times[-1]:%d %b %Y %H:%M} UTC",
+        f"{times[0]:%d %b %Y %H:%M} - {times[-1]:%d %b %Y %H:%M} UTC | "
+        f"Data source: https://global-weather-data.com/",
         color="#536273", fontsize=9, ha="left", va="top",
     )
     for ax in axes:
@@ -228,7 +229,8 @@ def plot_forecast(payload, requested_at):
     fig.text(
         .985, .012,
         f"Dashed line: API request time ({requested_at:%d %b %Y %H:%M} UTC). "
-        "All 23 meteorological variables are shown; time is the shared UTC x-axis.",
+        "All 23 meteorological variables are shown; time is the shared UTC x-axis. "
+        "Data source: https://global-weather-data.com/",
         ha="right", va="bottom", fontsize=7.3, color="#637282",
     )
     fig.savefig(output_png, dpi=240)
